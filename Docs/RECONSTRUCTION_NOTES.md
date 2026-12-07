@@ -16,6 +16,3 @@
 - Climb attachment math (hand-to-hold constraint, body offset, release conditions)
 - Exact custom movement mode IDs
 - Full VR hand/controller integration
-
-## Next manual RE step
-In Ghidra project, go to strings for `maxThrusterSpeed`/`smallThrusterStrength` and `Server_OnClimbActor`, follow data refs -> property descriptors -> owning class -> virtual functions, then decompile those methods.
