@@ -1,7 +1,7 @@
 # Orion Locomotion (Custom, UE Plugin)
 
 Custom VR locomotion plugin (thrusters + climbing) for Unreal Engine projects.  
-Folder kept as `A2_Locomotion` per request; system is named **OrionLocomotion**.
+Folder kept as `A2_Locomotion` (A2 is the original name for Orion Drift); system is named **OrionLocomotion**.
 
 **Important:** This is a reconstruction scaffold based on recovered Orion Drift/A2 evidence, not original source code. Original gameplay math/values were not recovered.
 
@@ -20,4 +20,4 @@ Folder kept as `A2_Locomotion` per request; system is named **OrionLocomotion**.
 
 ## Testing status
 - Code structured as a UE plugin/module (`.uplugin`, `Build.cs`, module + component).
-- **Not fully compiled/tested in a running Unreal Editor here** (UE not available in this environment). You’ll need to compile in your UE project and tune TODO values.
+- **Not fully compiled/tested in a running Unreal Editor**
