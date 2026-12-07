@@ -8,12 +8,12 @@ class ACharacter;
 class UCharacterMovementComponent;
 
 /**
- * BEST-EFFORT RECONSTRUCTION (NOT ORIGINAL A2 SOURCE).
+ * OrionLocomotion (custom, reconstructed scaffold).
  * Evidence-backed names: inputLeftThruster, inputRightThruster, smallThrusterStrength,
  * maxThrusterSpeed, Server_OnClimbActor, Client_OnClimbedByOther, currentClimber, isClimbable.
- * All gameplay math/defaults marked TODO must be tuned from in-game behavior or deeper RE.
+ * Math/defaults are custom/tunable (original values not recovered).
  */
-UCLASS(ClassGroup=(A2), meta=(BlueprintSpawnableComponent))
+UCLASS(ClassGroup=(Orion), meta=(BlueprintSpawnableComponent))
 class ORIONLOCOMOTION_API UOrionLocomotionComponent : public UActorComponent
 {
     GENERATED_BODY()
@@ -21,38 +21,44 @@ class ORIONLOCOMOTION_API UOrionLocomotionComponent : public UActorComponent
 public:
     UOrionLocomotionComponent();
 
+    virtual void BeginPlay() override;
     virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
-    // --- Thruster inputs (recovered names) ---
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster", meta=(ClampMin="0.0", ClampMax="1.0"))
     float inputLeftThruster = 0.0f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster", meta=(ClampMin="0.0", ClampMax="1.0"))
     float inputRightThruster = 0.0f;
 
-    // --- Thruster tuning (recovered names) ---
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster")
-    float smallThrusterStrength = 2500.0f; // TODO: unknown original value
+    /** Thrust acceleration at full input (cm/s^2). Tunable. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster", meta=(ClampMin="0.0"))
+    float smallThrusterStrength = 1800.0f;
+
+    /** Max speed while thrusting (cm/s). 0 = no clamp. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster", meta=(ClampMin="0.0"))
+    float maxThrusterSpeed = 1600.0f;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster")
-    float maxThrusterSpeed = 1200.0f; // TODO: unknown original value
+    bool bConsumeFuel = true;
 
-    // Optional fuel (evidence: RTPC_ThrusterFuelEmpty exists)
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster")
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster", meta=(ClampMin="0.0", ClampMax="1.0"))
     float ThrusterFuel = 1.0f;
 
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster")
-    float ThrusterFuelDrainPerSecond = 0.1f; // TODO
+    /** Fuel drained per second at full combined input. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster", meta=(ClampMin="0.0"))
+    float ThrusterFuelDrainPerSecond = 0.15f;
 
-    // --- Climb state (recovered names) ---
+    /** Fuel regenerated per second when not thrusting. */
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Orion|Thruster", meta=(ClampMin="0.0"))
+    float ThrusterFuelRegenPerSecond = 0.20f;
+
     UPROPERTY(ReplicatedUsing=OnRep_CurrentClimber, BlueprintReadOnly, Category="Orion|Climb")
     AActor* currentClimber = nullptr;
 
     UPROPERTY(BlueprintReadOnly, Category="Orion|Climb")
     bool bIsClimbing = false;
 
-    // Local check (name evidenced as isClimbable)
     UFUNCTION(BlueprintCallable, Category="Orion|Climb")
     bool IsClimbable(AActor* Target) const;
 
@@ -68,7 +74,6 @@ public:
     UFUNCTION(BlueprintCallable, Category="Orion|Climb")
     void EndClimb();
 
-    // RPC names recovered from A2 init decompile
     UFUNCTION(Server, Reliable)
     void Server_OnClimbActor(AActor* ClimbActor);
 
@@ -79,11 +84,10 @@ protected:
     UFUNCTION()
     void OnRep_CurrentClimber();
 
-    void SetA2MovementModeClimb(bool bEnable);
+    void SetClimbMovementMode(bool bEnable);
     ACharacter* GetOwnerCharacter() const;
     UCharacterMovementComponent* GetOwnerMoveComp() const;
 
-    // Direction hooks: wire these to VR hand/controller components in BP or code.
     UFUNCTION(BlueprintNativeEvent, BlueprintCallable, Category="Orion|Thruster")
     FVector GetLeftThrusterDirection() const;
     virtual FVector GetLeftThrusterDirection_Implementation() const;
