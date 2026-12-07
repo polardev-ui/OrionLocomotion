@@ -9,3 +9,4 @@ Build/
 *.xcworkspace
 *.VC.db
 .DS_Store
+Config/FilterPlugin.ini
