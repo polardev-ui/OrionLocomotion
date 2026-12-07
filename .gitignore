@@ -1,0 +1,11 @@
+# Unreal
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+.vs/
+*.sln
+*.xcworkspace
+*.VC.db
+.DS_Store

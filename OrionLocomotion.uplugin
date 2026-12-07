@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "Orion Locomotion",
+  "Description": "Custom VR locomotion (thrusters + climbing) reconstruction scaffold for UE projects.",
+  "Category": "Gameplay",
+  "CreatedBy": "Reconstructed",
+  "EnabledByDefault": true,
+  "Modules": [
+    {
+      "Name": "OrionLocomotion",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
